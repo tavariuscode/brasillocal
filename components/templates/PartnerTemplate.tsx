@@ -3,6 +3,7 @@ import { Parceiro, LinkPlataforma } from "@/types/brasillocal";
 import OrcamentoShowForm from "../molecules/OrcamentoShowForm";
 import ReservaHotelForm from "../molecules/ReservaHotelForm";
 import Footer from "../organisms/Footer";
+import AgendamentoServicoForm from "../molecules/AgendamentoServicoForm";
 
 interface PartnerTemplateProps {
   parceiro: Parceiro;
@@ -17,6 +18,9 @@ export default function PartnerTemplate({ parceiro }: PartnerTemplateProps) {
   const isArtistaOuShow =
     parceiro.subcategoria === "Shows" ||
     parceiro.subcategoria === "Gêneros Musicais";  
+   
+ 
+   
 
   const numeroLimpo = parceiro.whatsapp.replace(/\D/g, "");
   const urlWhats = new URL("https://wa.me");
@@ -81,7 +85,7 @@ export default function PartnerTemplate({ parceiro }: PartnerTemplateProps) {
         </div>
       </nav>
 
-      <header className={`${estilo.banner} px-4 pt-8 pb-10 sm:py-12`}>
+                  <header className={`${estilo.banner} px-4 pt-8 pb-10 sm:py-12`}>
         <div className="max-w-3xl mx-auto flex flex-col items-center text-center">
           <img
             src={parceiro.imagem}
@@ -101,17 +105,31 @@ export default function PartnerTemplate({ parceiro }: PartnerTemplateProps) {
             {parceiro.descricao}
           </p>
 
-          <a
-            href={linkWhatsApp}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`mt-6 inline-flex items-center justify-center gap-2 w-full sm:w-auto px-8 py-3.5 rounded-full font-extrabold text-sm sm:text-base shadow-lg transition-transform active:scale-95 ${estilo.botao}`}
-          >
-            <span>💬</span>
-            <span>{parceiro.textoBotao || "Entrar em contato no WhatsApp"}</span>
-          </a>
+          <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3 w-full sm:w-auto">
+            <a
+              href={linkWhatsApp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`inline-flex items-center justify-center gap-2 w-full sm:w-auto px-7 py-3.5 rounded-full font-extrabold text-sm sm:text-base shadow-lg transition-transform active:scale-95 ${estilo.botao}`}
+            >
+              <span>💬</span>
+              <span>{parceiro.textoBotao || "Entrar em contato no WhatsApp"}</span>
+            </a>
+
+            <a
+              href="https://www.instagram.com/portalbrasillocal/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3.5 rounded-full font-extrabold text-sm sm:text-base bg-white/15 hover:bg-white/25 text-white border border-white/25 backdrop-blur-xs shadow-md transition-all active:scale-95"
+            >
+              <span>📸</span>
+              <span>Siga @portalbrasillocal</span>
+            </a>
+          </div>
         </div>
       </header>
+
+
 
       <main className="flex-1 max-w-3xl w-full mx-auto px-4 py-8 space-y-8">
         {parceiro.linksMusicais && parceiro.linksMusicais.length > 0 && (
@@ -218,7 +236,7 @@ export default function PartnerTemplate({ parceiro }: PartnerTemplateProps) {
           </section>
         )}
 
-        {parceiro.tema === "Shows" && (
+        {parceiro.subcategoria === "Gêneros Musicais" && (
           <OrcamentoShowForm
             nomeArtista={parceiro.nome}
             whatsapp={parceiro.whatsapp}
@@ -234,6 +252,20 @@ export default function PartnerTemplate({ parceiro }: PartnerTemplateProps) {
             corBotao={estilo.botao}
             corDestaque={estilo.destaque}
           />
+        )}
+
+        {(parceiro.tema === "Serviços" ||
+          parceiro.tema === "Saúde") && 
+          (
+          <AgendamentoServicoForm
+            nomeEmpresa={parceiro.nome}
+            whatsapp={parceiro.whatsapp}
+            servicos={parceiro.servicos}
+            corBotao={estilo.destaque}
+            corDestaque={estilo.destaque}
+            isTemaEscuro={isTemaEscuro}
+          />  
+
         )}
 
         {parceiro.comodidades && parceiro.comodidades.length > 0 && (

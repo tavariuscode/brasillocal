@@ -230,6 +230,10 @@ export default function SejaParceiroPage() {
                   <option value="Vitrine Padrão (Página Exclusiva + Card)">
                     Vitrine Padrão (Página Exclusiva + Card)
                   </option>
+                  <option value="Turismo • Barracas de Praia">
+                    Turismo • Barracas de Praia
+                  </option>
+
                   <option value="Destaque Patrocinado (Topo da Vitrine + Selo)">
                     ⭐ Destaque Patrocinado (Topo da Vitrine + Selo)
                   </option>

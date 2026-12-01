@@ -33,6 +33,8 @@ export const SUBCATEGORIAS_POR_TEMA: Partial<Record<TemaCategoria, string[]>> = 
   Cultura: ["Todas", "Shows", "Teatro", "Museus & Exposições", "Gêneros Musicais"],
   Comércio: ["Todas", "Mercadinhos", "Imóveis", "Automóveis"],
   Saúde: ["Todas","Nutrição","Fisioterapia","Personal Trainer","Clínica Odontológica",],
+  Turismo: ["Todas", "Barracas de Praia", "Passeios & Buggy", "Transfers"],
+
 };
 
 export const GENEROS_MUSICAIS:string[] = [
@@ -887,8 +889,8 @@ export const PARCEIROS: Parceiro[] = [
   // ==========================================
   {
     id: 17,
-    slug: "chicocar",
-    nome: "Chico Zoada Car",
+    slug: "alexandreveiculos",
+    nome: "Alexandre Veículos",
     tema: "Comércio",
     subcategoria: "Automóveis",
     cidade: "Boa Vista",
@@ -1084,6 +1086,7 @@ export const PARCEIROS: Parceiro[] = [
     imagem: "https://unsplash.com",
     corBadge: "bg-teal-50 text-teal-700",
     whatsapp: "5585999990012",
+    instagramUrl: "",
     textoBotao: "Agendar Visita no WhatsApp",
     mensagemWhatsCustom:
       "Olá! Vi o catálogo da Horizonte Imóveis no Portal Brasil Local e gostaria de agendar uma visita.",
@@ -1126,6 +1129,75 @@ export const PARCEIROS: Parceiro[] = [
       },
     ],
   },
+ // ==========================================
+  // 🏠 SEGMENTO: Barracas de Praia
+  // ==========================================
+ {
+   id: 22,
+    slug: "palhocaoceano",
+    nome: "Palhoça Oceano",
+    tema: "Turismo",
+    subcategoria: "Barracas de Praia",
+    cidade: "Cascavel",
+    estado: "Ceará",
+    siglaEstado: "CE",
+    destaqueOferta: "Viva momentos inesquecíveis",
+    descricao:
+      "Avenida Beira Mar - Praia do Morro Branco - Palhoça CE.",
+    imagem: "/imagens/palhocaprinc.jpeg",
+    corBadge: "bg-indigo-50 text-indigo-700",
+    whatsapp: "5585996906187",
+     instagramUrl: "https://www.instagram.com/palhocaocean/",
+     siteUrl: "https://brasillocal-dr9p.vercel.app/palhocaoceano",
+    textoBotao: "Entrar em contato",
+    mensagemWhatsCustom:
+      "Olá! Vi a Palhoça Oceano no Portal Brasil Local e gostaria de saber mais sobre a barraca",
+    comodidades: [
+      "Peixe Fresquinho",
+      "Camarão Delicioso",
+      "Carnes Grelhadas",
+      "Bebidas Geladas",
+    ],
+    estilo: {
+      fundo: "bg-slate-950",
+      banner: "bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-950 text-white",
+      botao: "bg-indigo-500 hover:bg-indigo-400 text-white",
+      destaque: "text-indigo-400",
+    },
+    servicos: [
+      {
+        titulo: "Melhor cenário do Litoral Cearense",
+        preco: "",
+        imagem: "imagens/palhoca2.jpeg",
+        detalhe:
+          "",
+      },
+      {
+        titulo: "Venha viver e curtir suas férias",
+        preco: "",
+        imagem: "imagens/palhoca3.jpeg",
+        detalhe:
+          "",
+      },
+      {
+        titulo: "Esperamos você!",
+        preco: "",
+        imagem: "imagens/palhoca7.png",
+        detalhe:
+          "",
+      },
+      {
+        titulo: "Sol, Mar e Momentos Inesquecíveis!",
+        preco: "",
+        imagem: "imagens/palhoca4.jpeg",
+        detalhe:
+          "",
+      },
+    ],
+  },
+
+
+ 
 
 
 

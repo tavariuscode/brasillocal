@@ -42,6 +42,7 @@ export default function HomeTemplate({
   artigos,
 }: HomeTemplateProps) {
   const subcategoriasDisponiveis = SUBCATEGORIAS_POR_TEMA[temaAtivo] || [];
+  const INSTAGRAM_OFICIAL = "https://www.instagram.com/portalbrasillocal/";
 
   return (
     <div className="min-h-screen bg-[#f7fafc] text-slate-800">
@@ -82,7 +83,7 @@ export default function HomeTemplate({
             })}
           </div>
 
-          {/* Nível 2: Subcategorias (Aparece ao clicar em Cultura, Comércio ou Saúde) */}
+          {/* Nível 2: Subcategorias (Aparece ao clicar em Turismo, Cultura, Comércio ou Saúde) */}
           {subcategoriasDisponiveis.length > 0 && (
             <div className="flex items-center gap-2 mt-3 pt-3 border-t border-slate-200 overflow-x-auto pb-1">
               <span className="text-[11px] font-extrabold text-slate-400 uppercase tracking-wider mr-1 shrink-0">
@@ -136,6 +137,30 @@ export default function HomeTemplate({
           temaAtivo={temaAtivo}
           parceiros={parceiros}
         />
+
+        {/* Banner de Comunidade / Instagram Oficial */}
+        <section className="my-10 bg-gradient-to-r from-purple-900 via-pink-800 to-amber-700 rounded-2xl p-6 sm:p-8 text-white shadow-md flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div className="text-center sm:text-left max-w-xl">
+            <span className="inline-block bg-white/15 backdrop-blur-xs text-white text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-2">
+              📸 Bastidores & Reels em Tempo Real
+            </span>
+            <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight">
+              Veja os passeios, shows e novidades acontecendo agora
+            </h2>
+            <p className="text-xs sm:text-sm text-white/90 mt-1.5">
+              Siga o nosso Instagram oficial para conferir vídeos reais dos nossos parceiros, entrevistas exclusivas e promoções da semana.
+            </p>
+          </div>
+
+          <a
+            href={INSTAGRAM_OFICIAL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full sm:w-auto text-center px-6 py-3.5 bg-white hover:bg-slate-100 text-slate-950 font-extrabold text-sm rounded-xl shadow-lg transition-transform active:scale-95 shrink-0"
+          >
+            Seguir @portalbrasillocal →
+          </a>
+        </section>
       </main>
 
       <BlogSection artigos={artigos} />

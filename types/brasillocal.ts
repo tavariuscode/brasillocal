@@ -30,6 +30,7 @@ export type TemaCategoria =
 export const SUBCATEGORIAS_POR_TEMA: Partial<Record<TemaCategoria, string[]>> = {
   Comércio: ["Todas", "Mercadinhos", "Imóveis", "Automóveis"],
   Saúde: ["Todas", "Nutrição", "Fisioterapia", "Personal Trainer"],
+  Turismo: ["Todas","Barracas de Praia","Passeios & Buggy","Transfers"],
 };
 
 export interface EventoAgenda {
@@ -83,6 +84,7 @@ export interface Parceiro {
   servicos: ServicoParceiro[];
   textoBotao?: string;
   mensagemWhatsCustom?: string;
+  permiteAgendamento?: boolean;
 }
 
 

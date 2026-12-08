@@ -45,10 +45,10 @@ export default function HomeTemplate({
   const INSTAGRAM_OFICIAL = "https://www.instagram.com/portalbrasillocal/";
 
   return (
-    <div className="min-h-screen bg-[#f7fafc] text-slate-800">
+    <div className="min-h-screen w-full overflow-x-hidden bg-[#f7fafc] text-slate-800 flex flex-col">
       <Navbar />
 
-      <main className="max-w-6xl mx-auto px-4 sm:px-5 py-6 sm:py-10">
+      <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-5 py-6 sm:py-10">
         {/* Localização e Barra de Busca */}
         <HeroSearch busca={busca} onChangeBusca={onChangeBusca} />
 

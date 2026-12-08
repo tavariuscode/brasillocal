@@ -110,4 +110,6 @@ export interface ArtigoBlog {
   parceiroNome: string;
   parceiroSlug: string;
   imagem: string;
+  dataPublicacao?: string;
+  conteudo?: string[];
 }

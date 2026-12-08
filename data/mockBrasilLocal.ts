@@ -1138,7 +1138,7 @@ export const PARCEIROS: Parceiro[] = [
     nome: "Palhoça Oceano",
     tema: "Turismo",
     subcategoria: "Barracas de Praia",
-    cidade: "Cascavel",
+    cidade: "Beberibe",
     estado: "Ceará",
     siglaEstado: "CE",
     destaqueOferta: "Viva momentos inesquecíveis",
@@ -1206,22 +1206,26 @@ export const PARCEIROS: Parceiro[] = [
 ];
 
 export const ARTIGOS_BLOG: ArtigoBlog[] = [
-  {
-    id: 1,
-    titulo: "Entrevista exclusiva: Os bastidores da turnê do Forró do Sertão",
-    resumo: "Conversamos com o vocalista sobre a nova fase da banda e as datas confirmadas no Nordeste.",
-    categoria: "Entrevista • Shows",
-    parceiroNome: "Ver página oficial da Banda",
-    parceiroSlug: "/forrodosertao",
-    imagem: "https://unsplash.com",
+   {
+    id: 1, // Confira se este ID não está repetido na sua lista ARTIGOS_BLOG
+    titulo:
+      "Bate-papo exclusivo: Wallan Cantor fala sobre repertório de vaquejada, novos lançamentos e agenda no Ceará",
+    resumo:
+      "Direto de Fortaleza, o artista destaca os bastidores da preparação dos shows, o carinho do público nas festas e onde ouvir os sucessos atualizados.",
+    categoria: "Entrevista • Cultura & Música",
+    dataPublicacao: "02 de Dezembro, 2026",
+    parceiroNome: "Acessar página oficial de Wallan Cantor",
+    parceiroSlug: "/wallan",
+    imagem: "/imagens/wallancantor.png", // Use a mesma foto oficial dele ou uma foto de palco
+    conteudo: [
+      "Com presença marcante nos palcos do Ceará e um repertório que mistura o melhor do forró atualizado e da música de vaquejada, Wallan Cantor vem conquistando cada vez mais espaço nas festas, eventos privados e programações culturais da região.",
+      "Em conversa com a equipe do Portal Brasil Local, o cantor destacou que o segredo para manter a energia do público do início ao fim da apresentação está na escolha cuidadosa das faixas e na proximidade com os fãs. 'A gente prepara cada show pensando em quem sai de casa para se divertir, cantar junto e viver uma noite inesquecível', afirma o artista.",
+      "Além das apresentações ao vivo, Wallan também tem investido forte na presença digital, disponibilizando seus lançamentos e gravações atualizadas no Spotify, YouTube e Sua Música para que o público acompanhe as novidades antes mesmo de chegar aos eventos.",
+      "Para contratantes de eventos, prefeituras e casas de show interessados em levar o show completo com banda e estrutura, a agenda de próximas datas e o canal direto de orçamento já estão disponíveis na página oficial do artista aqui no Portal Brasil Local.",
+    ],
   },
-  {
-    id: 2,
-    titulo: "Como o surf está transformando o turismo esportivo no litoral",
-    resumo: "Conheça a história do fundador da Escola de Surf Ondas do Futuro e dicas para sua primeira aula.",
-    categoria: "História de Parceiro • Esporte",
-    parceiroNome: "Conhecer a Escola de Surf",
-    parceiroSlug: "/escoladesurfmar",
-    imagem: "https://unsplash.com",
-  },
+
+
+  
+ 
 ];

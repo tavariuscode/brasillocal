@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -13,7 +14,28 @@ export default function RootLayout({
 }) {
   return (
     <html lang="pt-BR">
-      <body>{children}</body>
+      <body>
+        {children}
+
+        <div id="google_translate_element" className="sr-only" />
+
+        <Script id="google-translate-init" strategy="afterInteractive">
+          {`
+            function googleTranslateElementInit() {
+              new google.translate.TranslateElement({
+                pageLanguage: 'pt',
+                includedLanguages: 'pt,en,es,fr',
+                autoDisplay: false
+              }, 'google_translate_element');
+            }
+          `}
+        </Script>
+
+        <Script
+          src="https://google.com"
+          strategy="afterInteractive"
+        />
+      </body>
     </html>
   );
 }

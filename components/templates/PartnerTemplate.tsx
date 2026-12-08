@@ -4,6 +4,7 @@ import OrcamentoShowForm from "../molecules/OrcamentoShowForm";
 import ReservaHotelForm from "../molecules/ReservaHotelForm";
 import Footer from "../organisms/Footer";
 import AgendamentoServicoForm from "../molecules/AgendamentoServicoForm";
+import LanguageSelector from "../molecules/LanguageSelector";
 
 interface PartnerTemplateProps {
   parceiro: Parceiro;
@@ -71,19 +72,31 @@ export default function PartnerTemplate({ parceiro }: PartnerTemplateProps) {
 
      
     >
-      <nav className="bg-slate-950/90 backdrop-blur-md text-white px-4 py-3 border-b border-white/10 sticky top-0 z-30">
-        <div className="max-w-3xl mx-auto flex justify-between items-center">
+            <nav className="bg-slate-950/90 backdrop-blur-md text-white px-4 py-3 border-b border-white/10 sticky top-0 z-30">
+        <div className="max-w-3xl mx-auto flex justify-between items-center gap-2">
           <Link
             href="/"
             className="text-xs sm:text-sm text-slate-300 hover:text-white flex items-center gap-1 font-medium"
           >
             ← Portal Brasil Local
           </Link>
-          <span className="text-xs font-bold uppercase tracking-wider text-emerald-400">
-            Espaço Oficial
-          </span>
+
+          <div className="flex items-center gap-2.5">
+            <LanguageSelector />
+
+            <a
+              href="https://instagram.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs font-bold text-amber-400 hover:text-amber-300 flex items-center gap-1"
+            >
+              <span>📸</span>
+              <span className="hidden sm:inline">Siga @portalbrasillocal</span>
+            </a>
+          </div>
         </div>
       </nav>
+
 
                   <header className={`${estilo.banner} px-4 pt-8 pb-10 sm:py-12`}>
         <div className="max-w-3xl mx-auto flex flex-col items-center text-center">

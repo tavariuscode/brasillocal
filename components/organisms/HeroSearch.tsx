@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 
 interface HeroSearchProps {
   busca: string;
@@ -8,18 +9,31 @@ interface HeroSearchProps {
 }
 
 export default function HeroSearch({ busca, onChangeBusca }: HeroSearchProps) {
-  const [localidade, setLocalidade] = useState<string>("Carregando localização...");
+  const [localidade, setLocalidade] = useState<string>(
+    "Carregando localização..."
+  );
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setLocalidade("Fortaleza, Ceará");
-    }, 1000);
+    const buscarLocalizacaoReal = async () => {
+      try {
+        const res = await fetch("https://ipwho.is");
+        const dados = await res.json();
 
-    return () => clearTimeout(timer);
+        if (dados && dados.success && dados.city && dados.region) {
+          setLocalidade(`${dados.city}, ${dados.region}`);
+        } else {
+          setLocalidade("Fortaleza, Ceará");
+        }
+      } catch {
+        setLocalidade("Fortaleza, Ceará");
+      }
+    };
+
+    buscarLocalizacaoReal();
   }, []);
 
   return (
-    <section className="bg-[#f0f4f8] rounded-xl p-6 sm:p-10 text-center border border-slate-200/60">
+    <section className="bg-[#f0f4f8] rounded-xl p-5 sm:p-10 text-center border border-slate-200/60">
       <div className="inline-flex items-center gap-2 mb-3 text-xs sm:text-sm">
         <span>📍</span>
         <strong className="text-[#1a365d]">Você está em: {localidade}</strong>
@@ -50,6 +64,28 @@ export default function HeroSearch({ busca, onChangeBusca }: HeroSearchProps) {
           Buscar
         </button>
       </form>
+
+      {/* Botão de Acesso Rápido ao Bate-Papo ao Vivo */}
+      <div className="mt-7 flex justify-center">
+        <Link
+          href="/chat"
+          className="inline-flex items-center gap-3 bg-slate-900 hover:bg-slate-800 text-while px-5 py-2.5 rounded-full shadow-sm transition-all active:scale-95"
+        >
+          <div className="flex items-center gap-2 text-xs sm:text-sm">
+            <span className="relative flex h-2.5 w-2.5 shrink-0">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+            </span>
+            <span className="font-extrabold text-sm sm:text-base text-white tracking-wide">💬 Bate-Papo ao Vivo</span>
+            <span className="hidden sm:inline text-slate-400 text-xs">
+              • Salas por tema e dicas locais
+            </span>
+          </div>
+          <span className="text-l font-extrabold text-emerald-400 shrink-0">
+            Entrar →
+          </span>
+        </Link>
+      </div>
     </section>
   );
 }
